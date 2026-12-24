@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ClickFlow</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #090d16;
+      color: #f8fafc;
+      padding: 16px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-badge {
+      width: 26px;
+      height: 26px;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .brand-name {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.3px;
+    }
+    .status-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      background: #1e293b;
+      color: #94a3b8;
+    }
+    .status-badge.recording {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+    }
+    .input-group {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    input[type="text"] {
+      width: 100%;
+      background: #131a2a;
+      border: 1px solid #23314c;
+      border-radius: 8px;
+      color: #f1f5f9;
+      padding: 8px 12px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    input[type="text"]:focus {
+      border-color: #6366f1;
+    }
+    .features-list {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+    .features-list div {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .features-list div:last-child { margin-bottom: 0; }
+    .features-list span.icon {
+      color: #6366f1;
+      font-size: 14px;
+    }
+    .btn-main {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .btn-record {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+    }
+    .btn-record:hover {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+    }
+    .btn-finish {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      margin-bottom: 8px;
+    }
+    .footer-link {
+      display: block;
+      text-align: center;
+      margin-top: 12px;
+      font-size: 12px;
+      color: #64748b;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .footer-link:hover {
+      color: #818cf8;
+    }
+    .error-banner {
+      display: none;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-group">
+      <div class="logo-badge">⚡</div>
+      <div class="brand-name">ClickFlow</div>
+    </div>
+    <div class="status-badge" id="statusBadge">Ready</div>
+  </div>
+
+  <div id="errorBanner" class="error-banner"></div>
+
+  <div id="idleView">
+    <div class="input-group">
+      <label for="demoTitle">Demo Title</label>
+      <input type="text" id="demoTitle" placeholder="e.g., Stripe Checkout Walkthrough" value="Interactive Product Tour" />
+    </div>
+
+    <div class="features-list">
+      <div><span class="icon">✓</span> Capture clicks & screenshot at each step</div>
+      <div><span class="icon">✓</span> Automatic zoom & cursor smoothing for video</div>
+      <div><span class="icon">✓</span> Generates clickable web demo & launch MP4</div>
+    </div>
+
+    <button class="btn-main btn-record" id="btnStartRecord">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+      Start Recording
+    </button>
+  </div>
+
+  <div id="recordingView" style="display: none;">
+    <div class="features-list">
+      <div style="color: #f87171; font-weight: 600;">● Recording in progress</div>
+      <div>Steps captured: <strong id="recStepCount" style="color: #f1f5f9; margin-left: 4px;">0</strong></div>
+      <div style="font-size: 11px; margin-top: 6px;">Use the floating bar in the corner of your page to pause, resume, or finish.</div>
+    </div>
+
+    <button class="btn-main btn-finish" id="btnFinishRecord">
+      Done & Open Studio
+    </button>
+  </div>
+
+  <a href="http://localhost:3001" target="_blank" class="footer-link">Open ClickFlow Web Studio →</a>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+/* ClickFlow Floating HUD & Interactive Ripple Styles */
+
+#clickflow-hud-root {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+  pointer-events: auto;
+  filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.28));
+  animation: cfFadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cfFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cf-hud-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  color: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.cf-hud-drag-handle {
+  display: flex;
+  align-items: center;
+  color: #64748b;
+  cursor: grab;
+}
+
+.cf-hud-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cf-recording-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #ef4444;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ef4444;
+  animation: cfPulse 1.4s infinite ease-in-out;
+}
+
+.cf-recording-dot.cf-paused {
+  background-color: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+  animation: none;
+}
+
+@keyframes cfPulse {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 14px #ef4444; }
+  100% { transform: scale(0.9); opacity: 0.8; }
+}
+
+.cf-timer {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f1f5f9;
+  letter-spacing: 0.5px;
+}
+
+.cf-hud-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.cf-step-counter {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cf-step-badge {
+  background: #3b82f6;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 9999px;
+  min-width: 18px;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.cf-step-badge.cf-pulse-once {
+  transform: scale(1.3);
+}
+
+.cf-step-label {
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.cf-hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1;
+}
+
+.cf-btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  color: white;
+  padding: 8px 14px;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+}
+
+.cf-btn-primary:hover {
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.6);
+  transform: translateY(-1px);
+}
+
+.cf-btn-secondary {
+  background: rgba(14, 165, 233, 0.18);
+  border: 1px solid rgba(14, 165, 233, 0.45);
+  color: #38bdf8;
+  padding: 8px 12px;
+  font-weight: 600;
+}
+
+.cf-btn-secondary:hover {
+  background: rgba(14, 165, 233, 0.32);
+  color: #ffffff;
+  border-color: rgba(56, 189, 248, 0.7);
+  transform: translateY(-1px);
+}
+
+.cf-btn-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+.cf-btn-icon:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.cf-btn-danger {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+.cf-btn-danger:hover {
+  background: rgba(239, 68, 68, 0.35);
+  color: #ffffff;
+}
+
+/* Click Ripple Beacon Animation */
+.clickflow-ripple {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  margin-top: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.6) 0%, rgba(99, 102, 241, 0) 70%);
+  border: 2px solid #6366f1;
+  pointer-events: none;
+  z-index: 2147483646;
+  animation: cfRippleAnimation 0.65s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes cfRippleAnimation {
+  0% {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Mini Notification Toast */
+.clickflow-toast {
+  position: fixed;
+  bottom: 84px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.95);
+  color: #f8fafc;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 2147483647;
+  pointer-events: none;
+  animation: cfToastIn 0.2s ease-out;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.clickflow-toast.cf-toast-fade {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.cf-toast-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+@keyframes cfToastIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Bulletproof HUD Screen Capture Hiding: Guarantees zero recorder UI in any screenshot */
+#clickflow-hud-root.cf-hud-hidden,
+#clickflow-hud-root[data-hidden="true"],
+.cf-hud-card.cf-hud-hidden,
+.cf-hud-card[data-hidden="true"],
+.clickflow-toast.cf-hud-hidden,
+.clickflow-toast[data-hidden="true"],
+.clickflow-ripple.cf-hud-hidden,
+.clickflow-ripple[data-hidden="true"],
+[id*="clickflow"].cf-hud-hidden,
+[id*="clickflow"][data-hidden="true"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+}

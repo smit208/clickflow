@@ -1,0 +1,24 @@
+{
+  "name": "clickflow",
+  "version": "1.0.0",
+  "description": "Interactive Product Demo & Cinematic Launch Video Studio",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "start": "npm --prefix web start",
+    "lint": "npm --prefix web run lint"
+  },
+  "keywords": [
+    "interactive-demo",
+    "product-tour",
+    "launch-video",
+    "screen-studio",
+    "arcade-alternative",
+    "supademo-alternative",
+    "video-recorder",
+    "auto-zoom"
+  ],
+  "author": "ClickFlow Team",
+  "license": "MIT"
+}
